@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, Droplets, Sparkles } from "lucide-react";
 import type { Product } from "@/data/products";
 import { HoneyGrapeContinuousStage } from "@/components/HoneyGrapeMotion";
+import { LazyEditorialVideo } from "@/components/LazyEditorialVideo";
 
 interface HoneyGrapeStoryProps {
   product: Product;
@@ -306,18 +307,12 @@ export function HoneyGrapeStory({ product }: HoneyGrapeStoryProps) {
                   >
                     <div className="relative aspect-[990/618] w-full overflow-hidden rounded-2xl border border-ivory/15 shadow-[0_24px_65px_rgba(0,0,0,0.4)]">
                       {chapter.media.type === "video" ? (
-                        <video
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="metadata"
+                        <LazyEditorialVideo
+                          src={chapter.media.src}
                           poster={chapter.media.poster}
-                          aria-label={chapter.media.alt}
+                          alt={chapter.media.alt}
                           className="h-full w-full object-cover"
-                        >
-                          <source src={chapter.media.src} type="video/mp4" />
-                        </video>
+                        />
                       ) : (
                         <Image
                           src={chapter.media.src}

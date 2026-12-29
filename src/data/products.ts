@@ -69,9 +69,9 @@ export const products: Product[] = [
     heroImage: "/images/hero-wide.jpg",
     heroImageAlt:
       "Honey Grape 300ml hexagonal PET bottle with deep burgundy liquid, framed by dark grape clusters and a golden honey dipper",
-    grapesImage: "/images/dew-kissed-burgundy-grapes.png",
+    grapesImage: "/images/dew-kissed-burgundy-grapes.webp",
     grapesImageAlt: "Dew-covered burgundy grapes hanging beneath green vine leaves",
-    honeyImage: "/images/golden-honeycomb-still-life.png",
+    honeyImage: "/images/golden-honeycomb-still-life.webp",
     honeyImageAlt: "Golden honey in a glass jar with a honey dipper and a piece of honeycomb",
     category: "Signature Beverage",
     status: "active",

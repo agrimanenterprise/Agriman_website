@@ -17,15 +17,19 @@ Open `http://localhost:3000`.
 npm run lint
 npx tsc --noEmit
 npm run build
-npm start
+python -m http.server 3000 --directory out
 ```
+
+Open `http://localhost:3000/`. For the Honey Grape static page, use
+`http://localhost:3000/products/honey-grape.html`; the clean `/products/honey-grape`
+route is rewritten by Netlify.
 
 ## Updating Placeholders & Brand Details
 
 - **Brand name, tagline, intro, contact details, social & legal links, site URL**: `src/data/site.ts`
 - **Products & product page copy**: `src/data/products.ts`
   - Append a new entry to `products` to automatically add a card on the landing page showcase and generate a static route at `/products/[slug]`.
-- **Product & logo assets**: `public/images/` (the landing hero uses the Agriman reveal in `public/images/logo-animation/`; Honey Grape uses the commercial frames in `public/images/honey-grape-animation/`. Original source folders remain untouched).
+- **Product & logo assets**: `public/images/` (the landing hero uses responsive WebP frames in `public/images/home-frame-animation-v2/`; Honey Grape uses responsive WebP scroll frames in `public/images/honey-grape-scroll-animation-v2/`).
 
 ## Deploying to Netlify
 

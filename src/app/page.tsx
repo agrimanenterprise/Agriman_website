@@ -13,9 +13,10 @@ export default function HomePage() {
         className="relative isolate flex min-h-[calc(100svh-73px)] flex-col justify-between overflow-hidden bg-charcoal px-6 py-12 lg:px-10 lg:py-16"
       >
         <FrameAnimationBackground
-          frameDirectory="/images/Logo_animation_on_green_background_f7ee6aaf-jpg-frames"
+          frameDirectory="/images/home-frame-animation-v2/desktop"
+          mobileFrameDirectory="/images/home-frame-animation-v2/mobile"
           frameCount={120}
-          frameExtension="jpg"
+          frameExtension="webp"
           blendWithBackground
         />
         <div

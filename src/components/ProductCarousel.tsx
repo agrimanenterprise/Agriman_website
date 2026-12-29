@@ -36,13 +36,23 @@ export function ProductCarousel() {
     const track = trackRef.current;
     if (!track) return;
 
-    track.addEventListener("scroll", updateActiveSlide, { passive: true });
-    window.addEventListener("resize", updateActiveSlide);
+    let animationFrame: number | null = null;
+    const scheduleUpdate = () => {
+      if (animationFrame !== null) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = null;
+        updateActiveSlide();
+      });
+    };
+
+    track.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
     updateActiveSlide();
 
     return () => {
-      track.removeEventListener("scroll", updateActiveSlide);
-      window.removeEventListener("resize", updateActiveSlide);
+      track.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
     };
   }, [updateActiveSlide]);
 
