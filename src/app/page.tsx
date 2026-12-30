@@ -2,7 +2,7 @@ import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { ProductCarousel } from "@/components/ProductCarousel";
 import { LandingMotion } from "@/components/LandingMotion";
-import { FrameAnimationBackground } from "@/components/FrameAnimationBackground";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 
 export default function HomePage() {
   return (
@@ -12,11 +12,8 @@ export default function HomePage() {
         aria-labelledby="hero-heading"
         className="relative isolate flex min-h-[calc(100svh-73px)] flex-col justify-between overflow-hidden bg-charcoal px-6 py-12 lg:px-10 lg:py-16"
       >
-        <FrameAnimationBackground
-          frameDirectory="/images/home-frame-animation-v2/desktop"
-          mobileFrameDirectory="/images/home-frame-animation-v2/mobile"
-          frameCount={120}
-          frameExtension="webp"
+        <BackgroundVideo
+          src="/videos/hero-background.mp4"
           blendWithBackground
         />
         <div

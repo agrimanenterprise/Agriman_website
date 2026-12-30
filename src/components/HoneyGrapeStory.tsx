@@ -13,8 +13,8 @@ interface HoneyGrapeStoryProps {
  * Editorial 5-chapter layout for the Honey Grape 300ml product page.
  * All original imagery preserves the bottle, cap, label, proportions, and liquid colour.
  *
- * HoneyGrapeContinuousStage keeps the supplied frame sequence behind all six
- * chapters and scrubs it with scroll, while retaining readable reduced-motion content.
+ * HoneyGrapeContinuousStage keeps the looping Honey Grape video behind all
+ * chapters, while retaining readable reduced-motion content.
  */
 export function HoneyGrapeStory({ product }: HoneyGrapeStoryProps) {
   const fallbackIntro = (

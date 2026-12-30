@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { Product } from "@/data/products";
-import { ScrollScrubbedFrameBackground } from "@/components/ScrollScrubbedFrameBackground";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 
 interface HoneyGrapeContinuousStageProps {
   product: Product;
@@ -190,13 +190,10 @@ export function HoneyGrapeContinuousStage({
     >
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="sticky top-[73px] h-[calc(100svh-73px)] w-full overflow-hidden bg-charcoal">
-          <ScrollScrubbedFrameBackground
-            frameDirectory="/images/honey-grape-scroll-animation-v2/desktop"
-            mobileFrameDirectory="/images/honey-grape-scroll-animation-v2/mobile"
-            frameCount={210}
-            frameExtension="webp"
-            scrollTargetRef={rootRef}
-            topOffset={73}
+          <BackgroundVideo
+            src="/videos/honey-grape-background.mp4"
+            poster="/images/honey-grape-scroll-animation-v2/desktop/ezgif-frame-001.webp"
+            loop
           />
           <div
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-charcoal/15 via-charcoal/20 to-charcoal/55"
