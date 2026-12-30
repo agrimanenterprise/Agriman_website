@@ -1,10 +1,28 @@
 import Link from "next/link";
-import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { FileText, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
-export function Footer() {
-  const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`;
+const leaders = [
+  {
+    name: "Shaheersha Shereef",
+    title: "Chief Executive Officer",
+    abbreviation: "CEO",
+    image: "/images/leadership-ceo.jpeg",
+    imageAlt: "Shaheersha Shereef, Chief Executive Officer",
+    imagePosition: "object-[53%_center]",
+  },
+  {
+    name: "Murali A Krishna",
+    title: "Chief Operating Officer",
+    abbreviation: "COO",
+    image: "/images/leadership-coo.jpeg",
+    imageAlt: "Murali A Krishna, Chief Operating Officer",
+    imagePosition: "object-center",
+  },
+];
 
+export function Footer() {
   return (
     <footer
       id="contact"
@@ -14,7 +32,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
         <div className="grid gap-14 lg:grid-cols-12">
           {/* Brand & contact details */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-honey-gold" aria-hidden="true" />
               <p className="text-xs font-medium uppercase tracking-[0.26em] text-honey-gold">
@@ -77,10 +95,20 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+
+            <a
+              href="https://www.instagram.com/agriman_enterprise?evlk=YTMwcm1kNHFrbzdm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-honey-gold/45 bg-ivory/5 px-5 py-3 text-sm font-medium text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:border-honey-gold hover:bg-honey-gold hover:text-charcoal active:scale-[0.98]"
+            >
+              <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Follow us on Instagram</span>
+            </a>
           </div>
 
           {/* Footer navigation */}
-          <div className="lg:col-span-3 lg:pl-4">
+          <div className="lg:col-span-5 lg:pl-8">
             <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-honey-gold">
               Navigation
             </h3>
@@ -98,34 +126,63 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Registered address map link */}
-          <div className="lg:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-honey-gold">
-              Location Map
-            </h3>
-            <a
-              href={mapHref}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`View registered address in Google Maps: ${siteConfig.contact.address}`}
-              className="map-grid-surface group relative mt-5 flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-ivory/15 bg-burgundy/15 p-6 text-center transition-colors hover:border-honey-gold/50"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-honey-gold/40 bg-charcoal/80 text-honey-gold">
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <p className="mt-3 text-xs font-medium text-ivory/80">
-                Registered address
-              </p>
-              <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-honey-gold">
-                Open in Google Maps
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </a>
-          </div>
         </div>
+
+        <section
+          aria-labelledby="leadership-heading"
+          className="mt-16 border-t border-ivory/15 pt-14 lg:mt-20 lg:pt-16"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-honey-gold" aria-hidden="true" />
+                <p className="text-xs font-medium uppercase tracking-[0.26em] text-honey-gold">
+                  Leadership
+                </p>
+              </div>
+              <h2
+                id="leadership-heading"
+                className="mt-4 font-display text-3xl font-normal tracking-tight text-ivory sm:text-4xl"
+              >
+                The People Behind the Vision
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-ivory/65">
+              Meet the leaders of {siteConfig.legalName}.
+            </p>
+          </div>
+
+          <div className="mt-8 grid max-w-6xl gap-8 md:grid-cols-2 lg:gap-10">
+            {leaders.map((leader, index) => (
+              <figure
+                key={leader.name}
+                className="leadership-reveal group grid grid-cols-[minmax(7rem,0.8fr)_1.2fr] items-center gap-4 border-t border-ivory/15 pt-5 sm:gap-6"
+                style={{ animationDelay: `${index * 140}ms` }}
+              >
+                <div className="relative aspect-[4/5] overflow-hidden bg-ivory/5">
+                  <Image
+                    src={leader.image}
+                    alt={leader.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 40vw, 280px"
+                    className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none ${leader.imagePosition}`}
+                  />
+                </div>
+                <figcaption>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-honey-gold">
+                    {leader.abbreviation}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl leading-tight tracking-tight text-ivory sm:text-3xl">
+                    {leader.name}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ivory/65 sm:text-sm">
+                    {leader.title}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
 
         {/* Legal bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-ivory/12 pt-8 text-xs text-ivory/55 sm:flex-row sm:items-center">

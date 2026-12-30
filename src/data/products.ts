@@ -57,18 +57,18 @@ export const products: Product[] = [
       "Honey and grape beverage presented in a transparent hexagonal faceted PET bottle with a ribbed black screw cap and black-and-gold honeycomb label.",
     storyIntro:
       "You may have tried grape juice or grape wine, but have you ever sipped grape juice blended with the natural sweetness of honey? Trust me, once you try it, there’s no going back.",
-    cardImage: "/images/hero-wide.jpg",
+    cardImage: "/images/honey-grape-icon.jpeg",
     cardImageAlt:
-      "Honey Grape 300ml bottle surrounded by grapes and a flowing golden honey ribbon against a warm burgundy backdrop",
-    bottlePortrait: "/images/bottle-portrait.jpg",
+      "Close-up of the Honey Grape bottle with grapes and greenery",
+    bottlePortrait: "/images/honey-grape-icon.jpeg",
     bottlePortraitAlt:
-      "Honey Grape 300ml transparent hexagonal faceted PET bottle filled with deep burgundy liquid and crowned with a ribbed black screw cap",
+      "Close-up of the Honey Grape bottle with water droplets, grapes, and greenery",
     productRevealImage: "/images/honey-grape-product-reveal.jpeg",
     productRevealImageAlt:
       "Honey Grape bottle with a white cap and deep burgundy drink, displayed outdoors beside grapes",
-    heroImage: "/images/hero-wide.jpg",
+    heroImage: "/images/honey-grape-chapter5.jpeg",
     heroImageAlt:
-      "Honey Grape 300ml hexagonal PET bottle with deep burgundy liquid, framed by dark grape clusters and a golden honey dipper",
+      "Agriman team standing behind stacks of Honey Grape bottles",
     grapesImage: "/images/dew-kissed-burgundy-grapes.webp",
     grapesImageAlt: "Dew-covered burgundy grapes hanging beneath green vine leaves",
     honeyImage: "/images/golden-honeycomb-still-life.webp",

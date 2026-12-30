@@ -9,6 +9,7 @@ export const siteConfig = {
   url: "https://example.com",
   navLinks: [
     { label: "Products", href: "/#products" },
+    { label: "Journey", href: "/journey" },
     { label: "Contact", href: "/#contact" },
   ],
   contact: {

@@ -7,6 +7,9 @@
 /.next/
 /out/
 
+# generated gallery mirror (source of truth is /gallery)
+/public/gallery/
+
 # production
 /build
 
