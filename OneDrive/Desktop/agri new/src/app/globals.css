@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-burgundy: #44142c;
+  --color-grape-red: #642444;
+  --color-honey-gold: #e4e4ec;
+  --color-charcoal: #0c0c14;
+  --color-ivory: #e4e4ec;
+  --color-agriman-green: #0c0c14;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  background-color: #e4e4ec;
+  color: #0c0c14;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: #e4e4ec;
+  color: #0c0c14;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+::selection {
+  background-color: #44142c;
+  color: #ffffff;
+}
+
+/* Visible keyboard focus indicator across all interactive controls */
+:focus-visible {
+  outline: 2px solid #642444;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #e4e4ec;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: #0c0c14;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Subtle editorial honeycomb motif referencing the label & hexagonal facets */
+.honeycomb-surface {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110.85' viewBox='0 0 64 110.85'%3E%3Cpath d='M32 0l32 18.475v36.95L32 73.9 0 55.425v-36.95zM32 36.95l32 18.475v36.95L32 110.85 0 92.375v-36.95z' fill='none' stroke='%23FFFFFF' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 72px 124px;
+}
+
+.honeycomb-surface-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110.85' viewBox='0 0 64 110.85'%3E%3Cpath d='M32 0l32 18.475v36.95L32 73.9 0 55.425v-36.95zM32 36.95l32 18.475v36.95L32 110.85 0 92.375v-36.95z' fill='none' stroke='%230C0C14' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 84px 145px;
+}
+
+/* Soft radial grayscale halo used behind the bottle reveal */
+.honey-glow {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(180, 180, 180, 0.16) 38%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+/* Subtle architectural grid for the registered-address map link */
+.map-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle editorial serif helper */
+.font-display {
+  font-family: var(--font-display);
+}
